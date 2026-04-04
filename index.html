@@ -1,4 +1,727 @@
----
-layout: home
-author_profile: true
----
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이상헌 — Game Developer</title>
+  <meta name="description" content="Unity · C# 게임 개발자 이상헌의 포트폴리오입니다.">
+  <style>
+    /* ── Apple Design System ─────────────────────────────────────────────── */
+    :root {
+      --black:       #000000;
+      --near-black:  #1d1d1f;
+      --light-gray:  #f5f5f7;
+      --white:       #ffffff;
+      --blue:        #0071e3;
+      --blue-link:   #0066cc;
+      --blue-dark:   #2997ff;
+      --surface-1:   #272729;
+      --card-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui,
+                   'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--light-gray);
+      color: var(--near-black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: 48px;
+      background: rgba(0,0,0,0.80);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.022em;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ─────────────────────────────────────────────────────────────── */
+    .hero {
+      background: var(--black);
+      padding: 120px 24px 108px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      color: var(--blue-dark);
+      margin-bottom: 14px;
+    }
+    .hero-name {
+      font-size: clamp(56px, 9vw, 96px);
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      line-height: 1.07;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 21px;
+      font-weight: 300;
+      letter-spacing: 0.231px;
+      line-height: 1.47;
+      color: rgba(255,255,255,0.68);
+      margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 22px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 400;
+      text-decoration: none;
+      border-radius: 980px;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #0077ed; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 22px;
+      border: 1px solid rgba(41,151,255,0.60);
+      color: var(--blue-dark);
+      font-size: 17px;
+      font-weight: 400;
+      text-decoration: none;
+      border-radius: 980px;
+      line-height: 1;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-outline:hover {
+      background: rgba(41,151,255,0.10);
+      border-color: var(--blue-dark);
+    }
+
+    /* ── PROJECTS SECTION ────────────────────────────────────────────────── */
+    .projects-section {
+      background: var(--light-gray);
+      padding: 88px 24px 96px;
+    }
+    .section-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(29,29,31,0.40);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.10;
+      color: var(--near-black);
+      margin-bottom: 48px;
+    }
+
+    /* ── BENTO GRID ──────────────────────────────────────────────────────── */
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.25,0.46,0.45,0.94),
+                  box-shadow 0.32s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: flex;
+      flex-direction: column;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px) scale(1.005);
+      box-shadow: rgba(0,0,0,0.30) 3px 16px 48px 0px;
+    }
+    .bento-card.featured {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+
+    .bento-thumb {
+      position: relative;
+      overflow: hidden;
+      background: #e5e5ea;
+      flex-shrink: 0;
+    }
+    .bento-card.featured .bento-thumb {
+      width: 54%;
+    }
+    .bento-card:not(.featured) .bento-thumb {
+      aspect-ratio: 16 / 9;
+    }
+    .bento-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.44s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .bento-card:hover .bento-thumb img { transform: scale(1.04); }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: opacity 0.22s;
+    }
+    .bento-card:hover .play-overlay { opacity: 1; }
+    .play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-btn svg { width: 20px; height: 20px; fill: var(--near-black); margin-left: 3px; }
+
+    .bento-body {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+    .bento-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .bento-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.231px;
+      line-height: 1.19;
+      color: var(--near-black);
+      margin-bottom: 10px;
+    }
+    .bento-card.featured .bento-title {
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.196px;
+      line-height: 1.14;
+    }
+    .bento-desc {
+      font-size: 14px;
+      line-height: 1.43;
+      letter-spacing: -0.224px;
+      color: rgba(29,29,31,0.55);
+      margin-bottom: 22px;
+    }
+    .bento-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--blue-link);
+      letter-spacing: -0.224px;
+      text-decoration: none;
+      width: fit-content;
+      transition: gap 0.15s;
+    }
+    .bento-link:hover { gap: 8px; }
+    .bento-link svg { width: 12px; height: 12px; }
+
+    /* ── ABOUT SECTION ───────────────────────────────────────────────────── */
+    .about-section {
+      background: var(--black);
+      padding: 100px 24px;
+    }
+    .about-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+    .section-label-light {
+      color: rgba(255,255,255,0.38);
+    }
+    .about-title {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.10;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .about-text {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.47;
+      letter-spacing: -0.374px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 36px;
+    }
+    .about-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.36);
+      margin-bottom: 14px;
+    }
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-chip {
+      padding: 6px 16px;
+      border-radius: 980px;
+      background: rgba(255,255,255,0.09);
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.80);
+      letter-spacing: -0.224px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.78);
+      font-size: 17px;
+      letter-spacing: -0.374px;
+      transition: color 0.15s;
+    }
+    .contact-link:hover { color: var(--white); }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--near-black);
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-text {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: -0.12px;
+    }
+
+    /* ── MODAL ───────────────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #1c1c1e;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 900px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.70);
+      transform: scale(0.95) translateY(16px);
+      transition: transform 0.28s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.374px;
+      color: var(--white);
+    }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: rgba(255,255,255,0.80);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      line-height: 1;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.22); }
+
+    .modal-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .modal-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento-card.featured { flex-direction: column; }
+      .bento-card.featured .bento-thumb { width: 100%; aspect-ratio: 16/9; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero { padding: 80px 24px 72px; }
+      .hero-sub { font-size: 17px; }
+      .bento-body { padding: 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">이상헌</a>
+      <ul class="nav-links">
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="https://github.com/NIA1995" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Game Developer</p>
+    <h1 class="hero-name">이상헌</h1>
+    <p class="hero-sub">Unity와 C#으로 다양한 장르의 게임을 만듭니다.<br>직접 구현한 프로젝트들을 영상으로 확인해보세요.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">프로젝트 보기</a>
+      <a href="https://github.com/NIA1995" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects-section" id="projects">
+    <div class="section-inner">
+      <p class="section-label">포트폴리오</p>
+      <h2 class="section-title">직접 만든 6가지 게임</h2>
+
+      <div class="bento">
+
+        <!-- Featured -->
+        <article class="bento-card featured" onclick="openModal('i3RjNC37gUs', '3D FPS 좀비 게임')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/i3RjNC37gUs/maxresdefault.jpg"
+              alt="3D FPS 좀비 게임"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/i3RjNC37gUs/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">3D FPS 좀비 게임</h2>
+            <p class="bento-desc">1인칭 시점의 3D 좀비 생존 슈팅 게임. NavMesh를 활용한 AI 경로 탐색과 무기 시스템을 직접 구현했습니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+        <article class="bento-card" onclick="openModal('NpkTeRUl91g', '메트로베니아 게임')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/NpkTeRUl91g/maxresdefault.jpg"
+              alt="메트로베니아 게임"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/NpkTeRUl91g/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">메트로베니아 게임</h2>
+            <p class="bento-desc">탐험과 능력 해금 시스템을 중심으로 한 메트로베니아 장르. 맵 구조 설계와 보스 패턴 구현에 집중했습니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+        <article class="bento-card" onclick="openModal('X8XChheyusg', '수집형 게임')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/X8XChheyusg/maxresdefault.jpg"
+              alt="수집형 게임"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/X8XChheyusg/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">수집형 게임</h2>
+            <p class="bento-desc">아이템 수집 및 인벤토리 시스템을 구현한 게임. 다양한 오브젝트를 탐험하며 수집하는 방식으로 진행됩니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+        <article class="bento-card" onclick="openModal('uE61SZYGBPc', '알고리즘 시각화')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/uE61SZYGBPc/maxresdefault.jpg"
+              alt="알고리즘 시각화"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/uE61SZYGBPc/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">알고리즘 시각화</h2>
+            <p class="bento-desc">정렬, 탐색 등 다양한 알고리즘의 동작 과정을 Unity를 활용해 실시간으로 시각화한 교육용 프로젝트입니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+        <article class="bento-card" onclick="openModal('5ct_ziv_eXo', '2D 플랫폼 게임 1')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/5ct_ziv_eXo/maxresdefault.jpg"
+              alt="2D 플랫폼 게임 1"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/5ct_ziv_eXo/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">2D 플랫폼 게임 1</h2>
+            <p class="bento-desc">점프와 이동을 중심으로 한 2D 사이드스크롤 플랫폼 게임. 기본 물리 엔진과 캐릭터 컨트롤러를 직접 구현했습니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+        <article class="bento-card" onclick="openModal('bOyT0hxDqyQ', '2D 플랫폼 게임 2')">
+          <div class="bento-thumb">
+            <img
+              src="https://img.youtube.com/vi/bOyT0hxDqyQ/maxresdefault.jpg"
+              alt="2D 플랫폼 게임 2"
+              loading="lazy"
+              onerror="this.src='https://img.youtube.com/vi/bOyT0hxDqyQ/hqdefault.jpg'"
+            >
+            <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          </div>
+          <div class="bento-body">
+            <p class="bento-tag">Unity · C# · 2022</p>
+            <h2 class="bento-title">2D 플랫폼 게임 2</h2>
+            <p class="bento-desc">이전 플랫폼 게임에서 물리 엔진과 레벨 디자인을 개선한 버전. 더 정교한 조작감과 다양한 스테이지를 추가했습니다.</p>
+            <span class="bento-link">영상 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+
+      <div>
+        <p class="section-label section-label-light">소개</p>
+        <h2 class="about-title">게임을 만드는<br>개발자입니다.</h2>
+        <p class="about-text">Unity와 C#을 중심으로 2D·3D 게임을 개발합니다. 물리 엔진, AI 시스템, UI 구조를 직접 구현하며 게임의 완성도를 높이는 과정을 즐깁니다. 강원도에서 활동 중입니다.</p>
+        <div class="about-cta">
+          <a href="mailto:xlql555@naver.com" class="btn-primary">연락하기</a>
+          <a href="https://github.com/NIA1995" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div>
+          <p class="skill-group-title">기술 스택</p>
+          <div class="skills-wrap">
+            <span class="skill-chip">C#</span>
+            <span class="skill-chip">Unity</span>
+            <span class="skill-chip">2D 게임</span>
+            <span class="skill-chip">3D 게임</span>
+            <span class="skill-chip">물리 엔진</span>
+            <span class="skill-chip">AI / NavMesh</span>
+            <span class="skill-chip">UI 시스템</span>
+            <span class="skill-chip">Git</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-group-title">연락처</p>
+          <div class="contact-links">
+            <a href="https://github.com/NIA1995" target="_blank" rel="noopener" class="contact-link">
+              <span class="contact-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.82)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.03-.02-2.03-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.05.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </span>
+              github.com/NIA1995
+            </a>
+            <a href="mailto:xlql555@naver.com" class="contact-link">
+              <span class="contact-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              xlql555@naver.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-text">© 2025 이상헌. All rights reserved.</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title"></span>
+        <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-video">
+        <iframe id="modal-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('modal');
+    const iframe  = document.getElementById('modal-iframe');
+    const titleEl = document.getElementById('modal-title');
+
+    function openModal(videoId, name) {
+      titleEl.textContent = name;
+      iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      iframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    function closeOnOverlay(e) {
+      if (e.target === overlay) closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
