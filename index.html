@@ -183,6 +183,10 @@
       display: flex;
       flex-direction: column;
     }
+    .bento-card:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
     .bento-card:hover {
       transform: translateY(-4px) scale(1.005);
       box-shadow: rgba(0,0,0,0.30) 3px 16px 48px 0px;
@@ -516,7 +520,7 @@
       <div class="bento">
 
         <!-- Featured -->
-        <article class="bento-card featured" onclick="openModal('i3RjNC37gUs', '3D FPS 좀비 게임')">
+        <article class="bento-card featured" tabindex="0" role="button" aria-label="3D FPS 좀비 게임 영상 보기" data-video="i3RjNC37gUs" data-title="3D FPS 좀비 게임">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/i3RjNC37gUs/maxresdefault.jpg"
@@ -534,7 +538,7 @@
           </div>
         </article>
 
-        <article class="bento-card" onclick="openModal('NpkTeRUl91g', '메트로베니아 게임')">
+        <article class="bento-card" tabindex="0" role="button" aria-label="메트로베니아 게임 영상 보기" data-video="NpkTeRUl91g" data-title="메트로베니아 게임">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/NpkTeRUl91g/maxresdefault.jpg"
@@ -552,7 +556,7 @@
           </div>
         </article>
 
-        <article class="bento-card" onclick="openModal('X8XChheyusg', '수집형 게임')">
+        <article class="bento-card" tabindex="0" role="button" aria-label="수집형 게임 영상 보기" data-video="X8XChheyusg" data-title="수집형 게임">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/X8XChheyusg/maxresdefault.jpg"
@@ -570,7 +574,7 @@
           </div>
         </article>
 
-        <article class="bento-card" onclick="openModal('uE61SZYGBPc', '알고리즘 시각화')">
+        <article class="bento-card" tabindex="0" role="button" aria-label="알고리즘 시각화 영상 보기" data-video="uE61SZYGBPc" data-title="알고리즘 시각화">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/uE61SZYGBPc/maxresdefault.jpg"
@@ -588,7 +592,7 @@
           </div>
         </article>
 
-        <article class="bento-card" onclick="openModal('5ct_ziv_eXo', '2D 플랫폼 게임 1')">
+        <article class="bento-card" tabindex="0" role="button" aria-label="2D 플랫폼 게임 1 영상 보기" data-video="5ct_ziv_eXo" data-title="2D 플랫폼 게임 1">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/5ct_ziv_eXo/maxresdefault.jpg"
@@ -606,7 +610,7 @@
           </div>
         </article>
 
-        <article class="bento-card" onclick="openModal('bOyT0hxDqyQ', '2D 플랫폼 게임 2')">
+        <article class="bento-card" tabindex="0" role="button" aria-label="2D 플랫폼 게임 2 영상 보기" data-video="bOyT0hxDqyQ" data-title="2D 플랫폼 게임 2">
           <div class="bento-thumb">
             <img
               src="https://img.youtube.com/vi/bOyT0hxDqyQ/maxresdefault.jpg"
@@ -680,12 +684,12 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p class="footer-text">© 2025 이상헌. All rights reserved.</p>
+    <p class="footer-text">© <span id="year">2026</span> 이상헌. All rights reserved.</p>
   </footer>
 
   <!-- MODAL -->
   <div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
         <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
@@ -701,17 +705,22 @@
     const iframe  = document.getElementById('modal-iframe');
     const titleEl = document.getElementById('modal-title');
 
+    let lastFocused = null;
+
     function openModal(videoId, name) {
+      lastFocused = document.activeElement;
       titleEl.textContent = name;
       iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      overlay.querySelector('.modal-close').focus();
     }
 
     function closeModal() {
       overlay.classList.remove('open');
       iframe.src = '';
       document.body.style.overflow = '';
+      if (lastFocused) { lastFocused.focus(); lastFocused = null; }
     }
 
     function closeOnOverlay(e) {
@@ -719,8 +728,18 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
     });
+
+    document.querySelectorAll('.bento-card[data-video]').forEach(card => {
+      const open = () => openModal(card.dataset.video, card.dataset.title);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
 </body>
