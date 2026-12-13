@@ -1,0 +1,17 @@
+# Configure main menu and social menu
+[[main]]
+    identifier = "portfolio"
+    name       = "포트폴리오"
+    url        = "/projects/"
+    weight     = 5
+
+    [main.params]
+        icon = "user"
+
+[[social]]
+    identifier = "github"
+    name       = "GitHub"
+    url        = "https://github.com/NIA1995"
+
+    [social.params]
+        icon = "brand-github"
