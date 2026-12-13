@@ -1,12 +1,5 @@
 # Configure main menu and social menu
-[[main]]
-    identifier = "portfolio"
-    name       = "포트폴리오"
-    url        = "/projects/"
-    weight     = 5
-
-    [main.params]
-        icon = "user"
+# 왼쪽 메뉴의 홈·아카이브·검색은 content/ 안의 각 페이지에서 정의됩니다.
 
 [[social]]
     identifier = "github"
