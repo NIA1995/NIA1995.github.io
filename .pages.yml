@@ -1,0 +1,107 @@
+# Pages CMS 설정 — https://app.pagescms.org 에서 이 저장소를 열면 "글"과 "프로필" 화면이 생깁니다.
+# 저장할 때마다 master에 바로 커밋되고, GitHub Actions가 1~2분 뒤 사이트에 반영합니다.
+
+media:
+  - name: images
+    label: 글 사진
+    input: static/images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: profile
+    label: 프로필 그림
+    input: assets/img
+    output: /img
+    categories: [image]
+    rename: safe
+
+content:
+  - name: posts
+    label: 글
+    type: collection
+    path: content/post
+    filename: "{fields.slug}.md"
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: slug
+        label: 주소
+        description: "영어 소문자·숫자·하이픈만 (예: unity-pooling). 새 글을 만들 때 파일 이름이 되고, 글 주소는 /p/주소/ 가 됩니다."
+        type: string
+      - name: date
+        label: 날짜
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: description
+        label: 한 줄 요약
+        type: string
+      - name: categories
+        label: 카테고리
+        type: string
+        list: true
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: image
+        label: 대표 이미지
+        type: image
+        options:
+          media: images
+      - name: draft
+        label: 임시 저장 (켜면 사이트에 안 올라감)
+        type: boolean
+        default: false
+      - name: body
+        label: 본문
+        type: rich-text
+
+  - name: profile
+    label: 프로필
+    type: file
+    path: config/_default/languages.yaml
+    fields:
+      - name: ko
+        label: 프로필
+        type: object
+        fields:
+          - name: title
+            label: 블로그 이름
+            type: string
+            required: true
+          - name: params
+            label: 사이드바
+            type: object
+            fields:
+              - name: sidebar
+                label: 사이드바
+                type: object
+                fields:
+                  - name: avatar
+                    label: 프로필 그림 (포트폴리오에도 같이 적용)
+                    type: image
+                    options:
+                      media: profile
+                  - name: emoji
+                    label: 그림 옆 이모지 (비우면 숨김)
+                    type: string
+                  - name: subtitle
+                    label: 한 줄 소개
+                    type: string
+              - name: favicon
+                label: 탭 아이콘
+                type: image
+                options:
+                  media: profile
+          # 아래 두 값은 Hugo 언어 설정용이라 화면에 보이지 않게 둡니다 (저장 시 지워지지 않도록 포함)
+          - name: label
+            type: string
+            hidden: true
+            default: 한국어
+          - name: weight
+            type: number
+            hidden: true
+            default: 1

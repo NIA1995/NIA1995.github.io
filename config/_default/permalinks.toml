@@ -1,3 +1,3 @@
 # Permalinks format of each content section
-post = "/p/:slug/"
+post = "/p/:contentbasename/"   # 글 파일(또는 폴더) 이름이 주소가 됨
 page = "/:slug/"

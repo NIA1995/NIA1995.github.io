@@ -1,0 +1,17 @@
+{{- /*
+  프로필 그림·탭 아이콘을 고정된 주소로도 내보냅니다.
+  포트폴리오(static/projects/index.html)는 이 고정 주소를 쓰므로,
+  설정에서 그림 파일을 바꿔도 포트폴리오가 자동으로 따라갑니다.
+    /img/profile.png  ← sidebar.avatar
+    /img/site-icon.png ← favicon
+*/ -}}
+{{- with site.Params.sidebar.avatar -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- (resources.Copy "img/profile.png" .).Publish -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.Params.favicon -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- (resources.Copy "img/site-icon.png" .).Publish -}}
+  {{- end -}}
+{{- end -}}

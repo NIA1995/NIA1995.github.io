@@ -2,7 +2,6 @@
 title: "블로그를 시작합니다"
 description: "게임 개발하며 배운 것들을 기록하는 블로그입니다."
 date: 2026-12-13
-slug: hello
 categories:
     - 공지
 tags:

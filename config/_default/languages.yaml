@@ -1,0 +1,12 @@
+# 프로필 설정 — Pages CMS의 "프로필" 화면이 이 파일을 고칩니다.
+# 직접 고쳐도 됩니다. (ko 아래 항목이 사이트 전체 설정보다 우선)
+ko:
+  label: 한국어
+  weight: 1
+  title: 이상헌 블로그
+  params:
+    sidebar:
+      avatar: /img/avatar.png
+      emoji: 🎮
+      subtitle: Unity · C# 게임 개발자
+    favicon: /img/favicon.png
