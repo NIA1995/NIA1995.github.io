@@ -1,3 +1,163 @@
 /*
-    You can add your own custom styles here.
-*/
+ *  파스텔 하늘색 테마 — Stack 기본 변수 덮어쓰기
+ *  색은 아래 :root 의 --pastel-* 값만 바꾸면 전체에 반영됩니다.
+ */
+
+:root {
+    --pastel-sky:        #bfeaf5;   // 태그·강조 배경
+    --pastel-sky-soft:   #e6f6fb;   // 옅은 면
+    --pastel-sky-deep:   #1b7f9b;   // 버튼·링크 (흰 글자 대비 4.5:1 이상)
+    --pastel-sky-deeper: #146a82;
+    --pastel-ink:        #23313a;   // 본문 제목색
+    --pastel-cloud:      #f3fafc;   // 페이지 배경
+
+    --base-font-family: "Pretendard Variable", Pretendard, var(--sys-font-family), sans-serif;
+    --article-font-family: var(--base-font-family);
+
+    --body-background: var(--pastel-cloud);
+    --accent-color: var(--pastel-sky-deep);
+    --accent-color-darker: var(--pastel-sky-deeper);
+    --accent-color-text: #fff;
+    --body-text-color: #5b6b74;
+
+    --card-background: #fff;
+    --card-background-selected: var(--pastel-sky-soft);
+    --card-text-color-main: var(--pastel-ink);
+    --card-text-color-secondary: #5f707a;
+    --card-text-color-tertiary: #6d7c85;
+    --card-separator-color: rgba(27, 127, 155, 0.12);
+    --card-border-radius: 18px;
+    --tag-border-radius: 999px;
+
+    --link-background-color: 191, 234, 245;
+    --link-background-opacity: 0.7;
+    --link-background-opacity-hover: 1;
+
+    --blockquote-background-color: var(--pastel-sky-soft);
+    --code-background-color: rgba(27, 127, 155, 0.1);
+    --code-text-color: var(--pastel-sky-deeper);
+    --tr-even-background-color: var(--pastel-sky-soft);
+
+    --shadow-l1: 0 4px 14px rgba(27, 127, 155, 0.07), 0 0 1px rgba(27, 127, 155, 0.12);
+    --shadow-l2: 0 12px 28px rgba(27, 127, 155, 0.12), 0 0 1px rgba(27, 127, 155, 0.14);
+
+    &[data-scheme="dark"] {
+        --pastel-sky:        #2a5d6b;
+        --pastel-sky-soft:   rgba(127, 214, 236, 0.08);
+        --pastel-sky-deep:   #7fd6ec;
+        --pastel-sky-deeper: #a9e5f3;
+        --pastel-ink:        #e8f4f8;
+        --pastel-cloud:      #10161d;
+
+        --body-background: var(--pastel-cloud);
+        --accent-color: var(--pastel-sky-deep);
+        --accent-color-darker: var(--pastel-sky-deeper);
+        --accent-color-text: #0b1a20;
+        --card-background-selected: var(--pastel-sky-soft);
+        --card-text-color-main: var(--pastel-ink);
+        --body-text-color: rgba(232, 244, 248, 0.7);
+
+        --card-background: #18222c;
+        --card-text-color-secondary: rgba(232, 244, 248, 0.72);
+        --card-text-color-tertiary: rgba(232, 244, 248, 0.55);
+        --card-separator-color: rgba(127, 214, 236, 0.14);
+
+        --link-background-color: 127, 214, 236;
+        --link-background-opacity: 0.25;
+        --link-background-opacity-hover: 0.4;
+
+        --blockquote-background-color: var(--pastel-sky-soft);
+        --code-background-color: rgba(127, 214, 236, 0.12);
+        --code-text-color: var(--pastel-sky-deeper);
+        --tr-even-background-color: rgba(127, 214, 236, 0.06);
+
+        --shadow-l1: 0 4px 14px rgba(0, 0, 0, 0.25);
+        --shadow-l2: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* 배경에 옅은 하늘빛 번짐 */
+html { background: var(--body-background); }
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%, var(--pastel-sky-soft), transparent 70%),
+        radial-gradient(900px 500px at 110% 10%, var(--pastel-sky-soft), transparent 70%),
+        var(--body-background);
+    background-attachment: fixed;
+    word-break: keep-all;          // 한글이 단어 중간에서 끊기지 않게
+    overflow-wrap: anywhere;
+}
+
+/* ── 사이드바 아바타: 어떤 비율의 그림이든 원 안에 꽉 차게 ── */
+.left-sidebar .site-avatar {
+    .site-logo {
+        object-fit: contain;          // 그림 전체가 보이게 (나중에 캐릭터를 바꿔도 그대로)
+        object-position: center;
+        padding: 10px;
+        box-sizing: border-box;
+        background: var(--pastel-sky-soft);
+        border: 4px solid var(--card-background);
+        box-shadow: 0 0 0 3px var(--pastel-sky), var(--shadow-l2);
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    &:hover .site-logo { transform: rotate(-6deg) scale(1.04); }
+    .emoji { box-shadow: 0 0 0 2px var(--pastel-sky), var(--shadow-l1); }
+}
+
+.left-sidebar .site-name { color: var(--pastel-ink); letter-spacing: -0.02em; }
+
+/* 메뉴: 현재 위치를 하늘색 알약으로 */
+#main-menu li {
+    border-radius: 12px;
+    @media (min-width: 768px) { padding: 0 12px; margin-left: -12px; }
+    transition: background-color 0.2s ease;
+    &:hover { background: var(--pastel-sky-soft); }
+    &.current { background: var(--pastel-sky); }
+    &.current a, &.current svg { color: var(--pastel-ink); }
+}
+
+/* ── 글 카드 ── */
+.article-list article,
+.article-list--compact,
+.widget--search .search-form,
+.archives-group {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.article-list article:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-l2);
+}
+
+.article-title,
+.article-title a { letter-spacing: -0.02em; }
+
+/* 카테고리 배지: 파스텔 알약 */
+.article-category a,
+.article-tags a {
+    background: var(--pastel-sky) !important;
+    color: var(--pastel-ink) !important;
+    font-weight: 600;
+}
+
+/* 오른쪽 위젯 태그·카테고리 */
+.tagCloud .tagCloud-tags a {
+    border-radius: var(--tag-border-radius);
+    &:hover { background: var(--pastel-sky); color: var(--pastel-ink); }
+}
+
+/* 본문 */
+.article-content {
+    h2, h3 { letter-spacing: -0.02em; }
+    blockquote { border-left-color: var(--pastel-sky-deep); border-radius: 0 12px 12px 0; }
+    img { border-radius: 12px; }
+}
+
+/* 푸터 구분선 색 */
+footer.site-footer::before { background: var(--pastel-sky-deep); opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) {
+    .left-sidebar .site-avatar .site-logo,
+    .article-list article { transition: none; }
+    .left-sidebar .site-avatar:hover .site-logo,
+    .article-list article:hover { transform: none; }
+}
